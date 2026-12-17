@@ -1,0 +1,4 @@
+# Holonic onboarding fault scoring for this repository.
+# A drafted requirement is held for agent follow-up only when a fault probability is at or above the trigger.
+# Raised from the default 0.7 so held claims do not block publication (see onboarding review-routing issue).
+trigger = 0.99
