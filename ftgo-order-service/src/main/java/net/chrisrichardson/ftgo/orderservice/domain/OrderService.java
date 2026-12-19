@@ -102,6 +102,7 @@ public class OrderService {
   public Order cancel(Long orderId) {
     Order order = orderRepository.findById(orderId)
             .orElseThrow(() -> new OrderNotFoundException(orderId));
+    OrderCancellationPolicy.checkCancellable(order);
     CancelOrderSagaData sagaData = new CancelOrderSagaData(order.getConsumerId(), orderId, order.getOrderTotal());
     cancelOrderSagaManager.create(sagaData);
     return order;
